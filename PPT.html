@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Image Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .slider-container {
+            
+            width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .slider-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            background: #ffffff;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+            .slide {
+            min-width: 100%;
+            position: relative;
+            max-height: 600px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #333;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-button:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-button:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 25px;
+        }
+
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .dot:hover {
+            background: #999;
+            transform: scale(1.2);
+        }
+
+        .dot.active {
+            background: #667eea;
+            width: 40px;
+            border-radius: 6px;
+            border-color: #667eea;
+        }
+
+        .slide-counter {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .thumbnails {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+            max-height: 120px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .thumbnail {
+            cursor: pointer;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .thumbnail:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .thumbnail.active {
+            border-color: #667eea;
+            opacity: 1;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .slider-container {
+                padding: 15px;
+            }
+
+            .slide img {
+                max-height: 400px;
+            }
+
+            .nav-button {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .prev {
+                left: 10px;
+            }
+
+            .next {
+                right: 10px;
+            }
+
+            .thumbnails {
+                grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+            }
+
+            .thumbnail img {
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .slide img {
+                max-height: 3000px;
+            }
+
+            .nav-button {
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+            }
+        }
+		
+		
+		
+		.heading { text-align: center; font-size: 20px; font-weight: bold; background: #E7E7E7; color: #000000; margin: 0px 10px; padding: 10px;  }
+		
+		.thumbnails { background: #E7E7E7; padding: 5px; }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <div class="slider-wrapper">
+            <div class="slider" id="slider">
+                <div class="slide">
+				<div class="heading">Category_Leaf_Based (11th Nov)</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/ca3a7aa954ec4a1a866be543b2792da5.jpg" alt="Slide 1"></div>
+                <div class="slide">
+				<div class="heading">999_Store (10th Nov)</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/189ee31780124aa593d2c8ede0685b32.jpg" alt="Slide 2"></div>
+                <div class="slide">
+				<div class="heading">New Brand Launch (8th Nov)</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/0c41f2b5e4ca42eaa4bbd552d82f0bd5.jpg" alt="Slide 3"></div>
+                <div class="slide">
+				<div class="heading">Liquidation Top Brands (6th Nov)				</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/8ba962e9714b4630958e2ad935398205.jpg" alt="Slide 4"></div>
+                <div class="slide">
+				<div class="heading">Consumable_OfficeSupplies + Cleaning (8th Oct)			</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/c28f0cba07924ae2801b192f9721535c.jpg" alt="Slide 5"></div>
+                <div class="slide">
+				<div class="heading">MultiCategory_Electrical +IA (11th Oct)			</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/f94dc7c341494139bfdb705c740ffea3.jpg" alt="Slide 6"></div>
+                <div class="slide">
+				<div class="heading">Manufacturer_Process_Based (23rd Sep)			</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/413ed493439f4c7aacc28c39fdd26787.jpg" alt="Slide 7"></div>
+                <div class="slide">
+				<div class="heading">Information Based				</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/f5a7f27e5acc403a9f5ff5a7c381b4ce.jpg" alt="Slide 8"></div>
+                <div class="slide">
+				<div class="heading">Warehouse_ProcessBased (9th Sep)			</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/15d280bcdffe4bc7bf6eb216568a1275.jpg" alt="Slide 9"></div>
+                <div class="slide">
+				<div class="heading">Add_To_Cart			</div>
+				<img src="https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/dd7835277a004bc1ae1a7e446280f292.jpg" alt="Slide 10"></div>
+            </div>
+            <button class="nav-button prev" onclick="changeSlide(-1)">‹</button>
+            <button class="nav-button next" onclick="changeSlide(1)">›</button>
+        </div>
+        
+        <div class="slide-counter" id="counter">1 / 10</div>
+        
+        <div class="dots-container" id="dotsContainer"></div>
+        
+        <div class="thumbnails" id="thumbnails"></div>
+    </div>
+
+    <script>
+        const images = [
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/ca3a7aa954ec4a1a866be543b2792da5.jpg',
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/189ee31780124aa593d2c8ede0685b32.jpg',
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/0c41f2b5e4ca42eaa4bbd552d82f0bd5.jpg',
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/8ba962e9714b4630958e2ad935398205.jpg',
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/c28f0cba07924ae2801b192f9721535c.jpg',
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/f94dc7c341494139bfdb705c740ffea3.jpg',
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/413ed493439f4c7aacc28c39fdd26787.jpg',
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/f5a7f27e5acc403a9f5ff5a7c381b4ce.jpg',
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/15d280bcdffe4bc7bf6eb216568a1275.jpg',
+            'https://d3knnbv4o2upo6.cloudfront.net/1683103232/assets/dd7835277a004bc1ae1a7e446280f292.jpg'
+        ];
+
+        let currentSlide = 0;
+        const slider = document.getElementById('slider');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const thumbnailsContainer = document.getElementById('thumbnails');
+        const counter = document.getElementById('counter');
+
+        // Create dots
+        images.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (index === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+
+        // Create thumbnails
+        images.forEach((img, index) => {
+            const thumb = document.createElement('div');
+            thumb.className = 'thumbnail' + (index === 0 ? ' active' : '');
+            thumb.onclick = () => goToSlide(index);
+            thumb.innerHTML = `<img src="${img}" alt="Thumbnail ${index + 1}">`;
+            thumbnailsContainer.appendChild(thumb);
+        });
+
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+            
+            document.querySelectorAll('.thumbnail').forEach((thumb, index) => {
+                thumb.classList.toggle('active', index === currentSlide);
+            });
+            
+            counter.textContent = `${currentSlide + 1} / ${images.length}`;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = images.length - 1;
+            if (currentSlide >= images.length) currentSlide = 0;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Touch swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        slider.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        slider.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) changeSlide(1);
+            if (touchEndX - touchStartX > 50) changeSlide(-1);
+        });
+
+        // Auto-play (optional)
+        //let autoplay = setInterval(() => changeSlide(1), 5000);
+
+        // Pause autoplay on hover
+        document.querySelector('.slider-container').addEventListener('mouseenter', () => {
+            clearInterval(autoplay);
+        });
+
+        document.querySelector('.slider-container').addEventListener('mouseleave', () => {
+            autoplay = setInterval(() => changeSlide(1), 5000);
+        });
+    </script>
+</body>
+</html>
